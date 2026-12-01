@@ -18,5 +18,10 @@
 	<!-- Microphone recording (also required by the Hardened Runtime). -->
 	<key>com.apple.security.device.audio-input</key>
 	<true/>
+	<!-- Lets the Hardened Runtime load the embedded llama.framework in builds without a team:
+	     release DMGs and "Sign to Run Locally" builds are ad-hoc signed, and library validation
+	     rejects every library there ("different Team IDs"), so the app wouldn't launch at all. -->
+	<key>com.apple.security.cs.disable-library-validation</key>
+	<true/>
 </dict>
 </plist>

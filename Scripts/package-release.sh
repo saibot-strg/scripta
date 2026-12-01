@@ -39,6 +39,17 @@ if [[ $SIGNATURE != *"Signature=adhoc"* || $SIGNATURE != *"TeamIdentifier=not se
   echo "Expected an ad-hoc signature without a team." >&2
   exit 1
 fi
+# An ad-hoc signed app with the Hardened Runtime can't load its own frameworks: library
+# validation wants the same team, and there is none. Without the entitlement the app dies in
+# dyld before it starts ("can't be opened because of a problem"), which `codesign --verify`
+# doesn't show. Version 0.5.0 shipped like that.
+if [[ -n "$(ls -A "$APP/Contents/Frameworks" 2>/dev/null)" && $SIGNATURE == *"runtime"* ]]; then
+  if ! codesign -d --entitlements - "$APP" 2>/dev/null | grep -q "com.apple.security.cs.disable-library-validation"; then
+    echo "The app embeds frameworks but lacks com.apple.security.cs.disable-library-validation;" >&2
+    echo "ad-hoc signed, it would not launch. Check Config/Scripta.entitlements." >&2
+    exit 1
+  fi
+fi
 BUILT_VERSION=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$APP/Contents/Info.plist")
 if [[ $BUILT_VERSION != "$VERSION" ]]; then
   echo "Built version is $BUILT_VERSION, expected $VERSION." >&2

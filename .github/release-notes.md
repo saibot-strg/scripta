@@ -1,4 +1,8 @@
-## What's new in 0.5.0
+## What's new in 0.5.1
+
+- **Fixed: Scripta 0.5.0 didn't open.** The download of version 0.5.0 stopped at launch with "Scripta can't be opened because of a problem". If you installed 0.5.0, replace it with this version. Your recordings are not affected.
+
+## New in 0.5.0
 
 - **Titles and summaries, on your Mac.** A local language model names new recordings after their content and, on request, writes a summary with key points, tasks and decisions. Use Apple Intelligence or a model you download under Settings → Recognition.
 - **A calmer window.** Two columns instead of three: filter chips and a Folders menu above the list, recordings under date headings, and renaming right in the list.
